@@ -283,7 +283,7 @@ const degrees = {
       alt_name: "HTW Berlin",
       duration: "Apr 2019 - Nov 2023",
       descriptions: [
-        "⚡  I'm currently pursuing my Bachelors in Computer Science and Engineering.",
+        "⚡  Completed my Bachelor's degree in International Media and Computing, with a focus on web and software development.",
         // "⚡ I have studied core subjects like Data Structures, DBMS, Networking, Security, etc.",
         // "⚡ I have also completed various online courses for Backend , Web , Mobile App Development, etc.",
         // "⚡ I have implemented several projects based on what I've learnt under my Computer Engineering course. ",
@@ -297,7 +297,7 @@ const degrees = {
       alt_name: "XAMK Mikkeli",
       duration: "Jan 2023 - Jul 2023",
       descriptions: [
-        "⚡  I have successfully completed 5 different courses at Xamk, it was very interesting experience.",
+        "⚡  Successfully completed 5 computer science courses at Xamk during my exchange semester in Finland – a very valuable international experience.",
         // "⚡ I have studied core subjects like Data Structures, DBMS, Networking, Security, etc.",
         // "⚡ I have also completed various online courses for Backend , Web , Mobile App Development, etc.",
         // "⚡ I have implemented several projects based on what I've learnt under my Computer Engineering course. ",
@@ -424,7 +424,7 @@ const experience = {
   title: "Experience",
   subtitle: "Work, Internship and Volunteership",
   description:
-    "I've completed one internship. I've mostly done projects on my own and I am actively looking for internships. I love organizing workshops to share my knowledge with others.",
+    "I have worked as a Full Stack Developer at adesso and gained earlier experience as a working student and intern in web development. I enjoy building complete solutions from frontend to backend and sharing knowledge with others.",
   header_image_path: "experience.svg",
   sections: [
     {
@@ -436,8 +436,8 @@ const experience = {
           company_url: "https://www.adesso.de",
           logo_path: "img_5.png",
           duration: "Feb 2025 - Aug 2026",
-          location: "Presence",
-          description: `I am currently working at adesso as a Full Stack Developer, actively engaged in a variety of client-facing and internal projects. I collaborate closely with customers to deliver tailored solutions while also contributing to in-house initiatives that drive innovation across the company.`,
+          location: "On-site",
+          description: `Worked at adesso as a Full Stack Developer on a variety of client-facing and internal projects. Collaborated closely with customers to deliver tailored solutions and contributed to in-house initiatives that drive innovation across the company.`,
           // "Created Front end of Yearn Financial Mutual Funds website. also degined simple web application for better user experience, designed DB Schemas as well.",
           color: "#0077cf",
         },
@@ -447,8 +447,8 @@ const experience = {
           company_url: "https://home-klick.de/",
           logo_path: "img.png",
           duration: "Aug 2022 - Dec 2022",
-          location: "Presence",
-          description: `Developed predictive models and deployed it on a full-stack website using Wordpress and React.`,
+          location: "On-site",
+          description: `Developed predictive models and deployed them on a full-stack website using WordPress and React.`,
           // "Created Front end of Yearn Financial Mutual Funds website. also degined simple web application for better user experience, designed DB Schemas as well.",
           color: "#FF4D00",
         },
@@ -459,8 +459,7 @@ const experience = {
           logo_path: "SRM_Logo.png",
           duration: "Nov 2021 - Feb 2022",
           location: "Remote",
-          description: `Internationalization and Localization for whole the project 'German International University of Applied Sciences' 
-          `,
+          description: `Internationalization and localization of the entire 'German International University of Applied Sciences' project.`,
           // "I worked on the Dashboard project which helps users track their activities while using Walo Application. I also worked on Ocean Inventory Application and it's Admin panel Backend as well as on Ocean Inventory Admin Front-end using React and also worked on Walo Admin Backend.",
           color: "#6bc100",
         },
@@ -478,7 +477,7 @@ const experience = {
           duration: "Apr 2022 - Aug 2022",
           location: "Berlin",
           description:
-            "Create configurator to view virtual apartments, make changes and show current base price and surcharge(Communication between react, Unreal and Server)",
+            "Built a configurator to explore virtual apartments, customize them and display the current base price and surcharges (communication between React, Unreal Engine and the server).",
           color: "#4285F4",
         },
       ],
@@ -490,7 +489,7 @@ const experience = {
 const projectsHeader = {
   title: "Projects",
   description:
-    "My projects make use of a vast variety of latest technology tools. My best experience is to create NodeJS Backend Pictures, Python Scripts, and React Project. Below are some of my projects. Note that not all of the mentioned projects are on GitHub yet.",
+    "My projects use a wide range of modern technologies – from React frontends and Node.js backends to Python tools. Below is a selection of my work.",
   avatar_image_path: "projects_image.svg",
 };
 
@@ -848,9 +847,9 @@ const projects = {
     },*/
     {
       id: "15",
-      name: "my own Website",
+      name: "Portfolio Website",
       url: "https://github.com/salim290/Portfolio-main",
-      description: "You are stalking it right now 😉",
+      description: "The website you are looking at right now – built with React. 😉",
       languages: [
         {
           name: "HTML5",
