@@ -4,7 +4,7 @@ import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import DynamicGallery from "./DynamicColumn";
-import pic from './pic.JPG'
+import pic from "./pic.JPG";
 import { Fade } from "react-reveal";
 import { projects } from "../../portfolio.js";
 import "./Projects.css";
@@ -27,27 +27,23 @@ function Pictures(props) {
         <Fade bottom duration={2000} distance="40px">
           <div className="projects-heading-div">
             <div className="projects-heading-img-div">
-              <img alt={'me somewhere'} src={pic}/>
+              <img alt={"me somewhere"} src={pic} />
             </div>
             <div className="projects-heading-text-div">
-                <DynamicGallery />
+              <DynamicGallery />
             </div>
           </div>
         </Fade>
       </div>
       <div className="repo-cards-div-main">
         {projects.data.map((repo) => {
-          return <ProjectCard repo={repo} theme={theme} />;
+          return <ProjectCard key={repo.id} repo={repo} theme={theme} />;
         })}
       </div>
       <br />
       <br />
       <br />
-      <a
-        {...styles}
-        className="general-btn"
-        href="https://github.com/salim290"
-      >
+      <a {...styles} className="general-btn" href="https://github.com/salim290">
         More Projects (Github)
       </a>
       <br />
@@ -58,4 +54,3 @@ function Pictures(props) {
 }
 
 export default Pictures;
-

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import "./Header.css";
 import { Fade } from "react-reveal";
 import { NavLink, Link } from "react-router-dom";
@@ -31,20 +31,12 @@ function Header(props) {
     },
   });
 
-  const link = settings.isSplash ? "/splash" : "home";
-
-  const [currTheme, setCurrTheme] = useState(props.theme);
+  const link = settings.isSplash ? "/splash" : "/home";
 
   function changeTheme() {
-    if (currTheme === "light") {
-      props.setTheme("dark");
-      localStorage.setItem("theme", "dark");
-      setCurrTheme("dark");
-    } else {
-      props.setTheme("light");
-      localStorage.setItem("theme", "light");
-      setCurrTheme("light");
-    }
+    const next = props.theme.name === "light" ? "dark" : "light";
+    props.setTheme(next);
+    localStorage.setItem("theme", next);
   }
 
   const icon =

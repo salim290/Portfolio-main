@@ -6,6 +6,7 @@ import CertificationCard from "../../components/certificationCard/CertificationC
 
 function Certifications(props) {
   const theme = props.theme;
+  if (certifications.certifications.length === 0) return null;
   return (
     <div className="main" id="certs">
       <div className="certs-header-div">
@@ -17,7 +18,13 @@ function Certifications(props) {
       </div>
       <div className="certs-body-div">
         {certifications.certifications.map((cert) => {
-          return <CertificationCard certificate={cert} theme={theme} />;
+          return (
+            <CertificationCard
+              key={cert.subtitle}
+              certificate={cert}
+              theme={theme}
+            />
+          );
         })}
       </div>
     </div>

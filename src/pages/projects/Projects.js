@@ -46,17 +46,13 @@ function Projects(props) {
       </div>
       <div className="repo-cards-div-main">
         {projects.data.map((repo) => {
-          return <ProjectCard repo={repo} theme={theme} />;
+          return <ProjectCard key={repo.id} repo={repo} theme={theme} />;
         })}
       </div>
       <br />
       <br />
       <br />
-      <a
-        {...styles}
-        className="general-btn"
-        href="https://github.com/salim290"
-      >
+      <a {...styles} className="general-btn" href="https://github.com/salim290">
         More Projects (Github)
       </a>
       <br />
