@@ -6,7 +6,21 @@ import { themes } from "./theme";
 import { GlobalStyles } from "./global";
 import { CursorProvider } from "react-cursor-custom";
 import { settings } from "./portfolio";
+import { LanguageProvider } from "./i18n";
 import ReactGA from "react-ga";
+
+function initialTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved && themes[saved]) return saved;
+  } catch (e) {
+    // ignore
+  }
+  return window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+}
 
 function App() {
   useEffect(() => {
@@ -18,28 +32,26 @@ function App() {
     }
   }, []);
 
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
-  const useCursor = settings.useCustomCursor;
+  const [theme, setTheme] = useState(initialTheme);
+  const main = <Main theme={themes[theme]} setTheme={setTheme} />;
 
   return (
-    <ThemeProvider theme={themes[theme]}>
-      <>
+    <LanguageProvider>
+      <ThemeProvider theme={themes[theme]}>
         <GlobalStyles />
-        <div>
-          {useCursor ? (
-            <CursorProvider
-              color={themes[theme].secondaryText}
-              ringSize={25}
-              transitionTime={75}
-            >
-              <Main theme={themes[theme]} setTheme={setTheme} />
-            </CursorProvider>
-          ) : (
-            <Main theme={themes[theme]} setTheme={setTheme} />
-          )}
-        </div>
-      </>
-    </ThemeProvider>
+        {settings.useCustomCursor ? (
+          <CursorProvider
+            color={themes[theme].secondaryText}
+            ringSize={25}
+            transitionTime={75}
+          >
+            {main}
+          </CursorProvider>
+        ) : (
+          main
+        )}
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }
 

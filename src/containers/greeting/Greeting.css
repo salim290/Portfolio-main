@@ -1,116 +1,141 @@
-.main {
-  width: 90%;
-  padding: 0px 10px;
-  margin: 0px auto;
-  margin-top: 4rem;
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0 64px;
 }
 
-.greet-main {
-  max-width: 1370px;
-  padding: 10px 10px;
-  margin: 0px auto;
-  margin-top: 2rem;
-  display: block;
+.hero-glow {
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.28),
+    rgba(139, 92, 246, 0.12) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
-.greeting-main {
-  display: flex;
-  /* text-align: center; */
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 48px;
 }
 
-.greeting-main > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-
-.button-greeting-div {
-  display: flex;
-  margin-top: 20px;
-}
-
-.greeting-text {
-  margin-top: 110px;
-  font-size: 70px;
-  line-height: 5px;
+.hero-title {
   font-family: "Google Sans Bold";
+  font-size: clamp(38px, 5.4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin: 20px 0 8px;
+  color: var(--text);
 }
 
-.greeting-nickname {
-  font-size: 30px;
-  line-height: 0px;
-  font-family: "Google Sans Bold Italic";
-}
-
-.greeting-text-p {
-  font-size: 30px;
-  line-height: 40px;
-  margin-right: 40px;
+.hero-role {
   font-family: "Google Sans Medium";
+  font-size: clamp(20px, 2.4vw, 26px);
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.greeting-image-div > * {
-  max-width: 100%;
-  height: auto;
+.hero-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 580px;
 }
 
-.button {
-  text-decoration: none;
-  color: rgba(255, 255, 255, 1);
-  padding: 15px 15px;
-  margin-top: 25px;
-  border-radius: 4px;
-  border-width: 0px;
-  margin-bottom: 20px;
-  width: 200px;
-  height: 50px;
-  font-weight: bold;
-  font-family: "Google Sans Regular";
-  font-size: 17px;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .greeting-text {
-    font-size: 50px;
-  }
+.hero-photo-wrap {
+  position: relative;
+  justify-self: center;
+  width: min(360px, 80vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 32px;
+  padding: 6px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  box-shadow: var(--shadow-hover);
+  transform: rotate(2deg);
+}
 
-  .greeting-text-p {
-    font-size: 20px;
-  }
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 26px;
+  transform: rotate(-2deg);
+}
 
-  .greet-main {
-    max-width: 900px;
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out 1s 2;
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
   }
 }
-@media (max-width: 768px) {
-  .button-greeting-div {
-    justify-content: space-around;
+
+@media (max-width: 880px) {
+  .hero {
+    padding: 48px 0 32px;
   }
-  .greeting-text {
-    font-size: 30px;
-    margin-top: 0px;
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-photo-wrap {
+    order: -1;
+    width: min(240px, 60vw);
+  }
+
+  .hero-text {
     text-align: center;
   }
-  .greeting-nickname {
-    font-size: 25px;
-    text-align: center;
-  }
-  .greeting-text-p {
-    font-size: 16px;
-    margin-right: 0px;
-    line-height: normal;
-    text-align: center;
-  }
-  .greeting-main {
-    display: block;
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .portfolio-repo-btn-div {
-    width: 100%;
-    display: flex;
+  .hero-actions,
+  .hero-social {
     justify-content: center;
-    text-align: center;
   }
 }

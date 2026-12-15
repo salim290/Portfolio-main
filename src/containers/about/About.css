@@ -1,0 +1,49 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-text {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.about-text:first-of-type {
+  color: var(--text);
+}
+
+.about-highlights {
+  display: grid;
+  gap: 16px;
+}
+
+.about-highlight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+}
+
+.about-highlight-value {
+  min-width: 72px;
+  font-family: "Google Sans Bold";
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.about-highlight-label {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (max-width: 880px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

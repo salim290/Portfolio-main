@@ -1,483 +1,345 @@
-/* Change this file to get your personal Porfolio */
+/* Change this file to get your personal Portfolio.
+ *
+ * Every text can be a plain string or an object { en: "...", de: "..." }.
+ * The language switch in the header picks the matching entry.
+ */
 
 // Website related settings
 const settings = {
-  isSplash: true, // Change this to true if you want to use the splash screen.
-  useCustomCursor: true, // Change this to false if you want the good'ol cursor
+  isSplash: false, // Show the loading animation before the home page
+  useCustomCursor: false, // Replace the mouse cursor with a ring
   googleTrackingID: "", // Universal Analytics (UA-) was shut down by Google in 2023
+};
+
+// Static UI texts
+const ui = {
+  nav: {
+    home: { en: "Home", de: "Start" },
+    experience: { en: "Experience", de: "Erfahrung" },
+    projects: { en: "Projects", de: "Projekte" },
+    education: { en: "Education", de: "Ausbildung" },
+    contact: { en: "Contact", de: "Kontakt" },
+    menu: { en: "Open menu", de: "Menü öffnen" },
+    themeToLight: { en: "Switch to light mode", de: "Zu hellem Design wechseln" },
+    themeToDark: { en: "Switch to dark mode", de: "Zu dunklem Design wechseln" },
+    language: { en: "Deutsch anzeigen", de: "Show in English" },
+  },
+  buttons: {
+    contact: { en: "Get in touch", de: "Kontakt aufnehmen" },
+    resume: { en: "View resume", de: "Lebenslauf ansehen" },
+    github: { en: "More projects on GitHub", de: "Mehr Projekte auf GitHub" },
+    website: { en: "Website", de: "Webseite" },
+    viewCode: { en: "View on GitHub", de: "Auf GitHub ansehen" },
+    sendMail: { en: "Send an email", de: "E-Mail schreiben" },
+  },
+  sections: {
+    about: { en: "About me", de: "Über mich" },
+    skills: { en: "Skills & Technologies", de: "Skills & Technologien" },
+    skillsSubtitle: {
+      en: "The tools I use to build products from idea to deployment.",
+      de: "Die Werkzeuge, mit denen ich Produkte von der Idee bis zum Deployment baue.",
+    },
+    degrees: { en: "Degrees", de: "Studium" },
+  },
+  footer: {
+    builtWith: { en: "Built with React", de: "Gebaut mit React" },
+  },
+  pageTitle: {
+    en: "Salim Alkhodor – Full Stack Developer",
+    de: "Salim Alkhodor – Full Stack Developer",
+  },
 };
 
 //Home Page
 const greeting = {
-  title: "Hello 👋.",
+  title: { en: "Hi, I'm Salim", de: "Hallo, ich bin Salim" },
   title2: "Salim",
-  logo_name: "Salim 😎",
+  logo_name: "Salim Alkhodor",
   nickname: "",
   full_name: "Salim Alkhodor",
-  subTitle:
-    "Full Stack Developer, Open Source Enthusiast, Life Long Learner.",
+  role: "Full Stack Developer",
+  subTitle: {
+    en: "I build web applications end to end – from responsive React frontends to robust Java/Spring Boot and Node.js backends. Based in Berlin, with professional experience at adesso.",
+    de: "Ich entwickle Webanwendungen von Anfang bis Ende – von responsiven React-Frontends bis zu robusten Backends mit Java/Spring Boot und Node.js. Ich lebe in Berlin und habe Berufserfahrung bei adesso gesammelt.",
+  },
+  availability: {
+    en: "Open to new opportunities",
+    de: "Offen für neue Herausforderungen",
+  },
+  location: "Berlin, Germany",
+  profile_image_path: "profile_photo_2.jpeg",
   resumeLink:
     "https://drive.google.com/file/d/1HG8j4az40vUwm-FPNgb9OBLyMY7a8hQv/view?usp=sharing",
   mail: "mailto:salimalkhodor@gmail.com",
 };
 
+// About section on the home page
+const about = {
+  paragraphs: [
+    {
+      en: "I'm a Full Stack Developer from Berlin and currently pursuing my Master's degree in International Media and Computing at HTW Berlin. From February 2025 to August 2026 I worked at adesso, where I delivered client projects and internal initiatives across the whole stack.",
+      de: "Ich bin Full Stack Developer aus Berlin und studiere aktuell im Master International Media and Computing an der HTW Berlin. Von Februar 2025 bis August 2026 war ich bei adesso tätig und habe dort Kundenprojekte sowie interne Initiativen über den gesamten Stack umgesetzt.",
+    },
+    {
+      en: "I enjoy turning ideas into complete, well-crafted products: clean user interfaces, solid APIs and reliable deployments. My background in media and computing helps me bridge technology and user experience. I'm now looking for my next role where I can take ownership and keep growing.",
+      de: "Mir macht es Spaß, Ideen in vollständige, durchdachte Produkte zu verwandeln: saubere Benutzeroberflächen, solide APIs und zuverlässige Deployments. Mein Hintergrund in Medien und Informatik hilft mir, Technik und Nutzererlebnis zusammenzubringen. Jetzt suche ich meine nächste Position, in der ich Verantwortung übernehmen und mich weiterentwickeln kann.",
+    },
+  ],
+  highlights: [
+    {
+      value: "1.5+",
+      label: {
+        en: "years as Full Stack Developer at adesso",
+        de: "Jahre als Full Stack Developer bei adesso",
+      },
+    },
+    {
+      value: "Master",
+      label: {
+        en: "student in International Media and Computing, HTW Berlin",
+        de: "Studium International Media and Computing, HTW Berlin",
+      },
+    },
+    {
+      value: "🇫🇮",
+      label: {
+        en: "Exchange semester in Finland",
+        de: "Auslandssemester in Finnland",
+      },
+    },
+  ],
+};
+
 const socialMediaLinks = {
-  /* Your Social Media Link */
   github: "https://github.com/salim290",
   linkedin: "https://linkedin.com/in/salim-alkhodor-72a1731aa",
   gmail: "salimalkhodor@gmail.com",
-  //gitlab: "https://gitlab.com/",
-  facebook: "https://www.facebook.com/salem.alkther",
   instagram: "https://www.instagram.com/salim_kh290/",
 };
 
+// Skills grouped by category. "icon" is an Iconify id (https://icon-sets.iconify.design/)
 const skills = {
-  data: [
+  categories: [
     {
-      title: "Full Stack Development",
-      fileName: "FullStackImg",
-      skills: [
-        "⚡ Develop highly interactive User Interfaces and Backend for web applications",
-        "⚡ Building responsive website front end using ReactJS",
-        "⚡ Creating application backend in Node, Express, Flask, Django and Fast-API",
-        "⚡ Integration of third party services such as Firebase/ AWS / GCP",
-      ],
-      softwareSkills: [
-        {
-          skillName: "HTML5",
-          fontAwesomeClassname: "simple-icons:html5",
-          style: {
-            color: "#E34F26",
-          },
-        },
-        {
-          skillName: "CSS3",
-          fontAwesomeClassname: "fa-css3",
-          style: {
-            color: "#1572B6",
-          },
-        },
-        {
-          skillName: "JavaScript",
-          fontAwesomeClassname: "simple-icons:javascript",
-          style: {
-            backgroundColor: "#FFFFFF",
-            color: "#F7DF1E",
-          },
-        },
-        {
-          skillName: "Bootstrap",
-          fontAwesomeClassname: "simple-icons:bootstrap",
-          style: {
-            color: "#563d7c",
-          },
-        },
-        {
-          skillName: "ReactJS",
-          fontAwesomeClassname: "simple-icons:react",
-          style: {
-            color: "#61DAFB",
-          },
-        },
-        {
-          skillName: "NodeJS",
-          fontAwesomeClassname: "logos-nodejs",
-          style: {
-            color: "#339933",
-          },
-        },
-        {
-          skillName: "NPM",
-          fontAwesomeClassname: "simple-icons:npm",
-          style: {
-            color: "#CB3837",
-          },
-        },
-        {
-          skillName: "MongoDB",
-          fontAwesomeClassname: "simple-icons:mongodb",
-          style: {
-            color: "#439743",
-          },
-        },
-        {
-           skillName: "Unreal Engine",
-           fontAwesomeClassname: "simple-icons:unrealengine",
-           style: {
-             color: "black",
-           },
-         },
-        // {
-        //   skillName: "Android",
-        //   fontAwesomeClassname: "simple-icons:android",
-        //   style: {
-        //     color: "#3DDC84",
-        //   },
-        // },
-        {
-          skillName: "Java",
-          fontAwesomeClassname: "logos-java",
-          style: {
-            color: "#f89820",
-          },
-        },
-        // {
-        //   skillName: "Flutter",
-        //   fontAwesomeClassname: "simple-icons:flutter",
-        //   style: {
-        //     color: "#02569B",
-        //   },
-        // },
-        // {
-        //   skillName: "Dart",
-        //   fontAwesomeClassname: "simple-icons:dart",
-        //   style: {
-        //     color: "#29B0EE",
-        //   },
-        // },
-        {
-          skillName: "Linux",
-          fontAwesomeClassname: "simple-icons:linux",
-          style: {
-            color: "#000000",
-          },
-        },
-        {
-          skillName: "Spring Boot",
-          fontAwesomeClassname: "simple-icons:spring",
-          style: {
-            color: "#6DB33F"
-          },
-        },
-        {
-          skillName: "Kotlin",
-          fontAwesomeClassname: "simple-icons:kotlin",
-          style: {
-            "color": "#7F52FF"
-          }
-        },
-        {
-          skillName: "MySQL",
-          fontAwesomeClassname: "simple-icons:mysql",
-          style: {
-            color: "#4479A1",
-          },
-        },
-        {
-          skillName: "Postman",
-          fontAwesomeClassname: "simple-icons:postman",
-        },
-        {
-          skillName: "Wordpress",
-           fontAwesomeClassname: "simple-icons:wordpress",
-          style: {
-             color: "#207297",
-           },
-         },
-        // {
-        //   skillName: "Apache",
-        //   fontAwesomeClassname: "simple-icons:apache",
-        //   style: {
-        //     color: "#CA1A22",
-        //   },
-        // },
-        {
-          skillName: "SwiftUI",
-          fontAwesomeClassname: "simple-icons:swift",
-          style: {
-            color: "#E94E32",
-          },
-        },
-        {
-          skillName: "Git",
-          fontAwesomeClassname: "simple-icons:git",
-          style: {
-            color: "#E94E32",
-          },
-        }
+      title: "Frontend",
+      description: {
+        en: "Responsive, accessible interfaces with modern JavaScript.",
+        de: "Responsive, barrierearme Oberflächen mit modernem JavaScript.",
+      },
+      items: [
+        { name: "React", icon: "logos:react" },
+        { name: "JavaScript", icon: "logos:javascript" },
+        { name: "HTML5", icon: "logos:html-5" },
+        { name: "CSS3", icon: "logos:css-3" },
+        { name: "Bootstrap", icon: "logos:bootstrap" },
+        { name: "WordPress", icon: "simple-icons:wordpress", color: "#3a8fc7" },
       ],
     },
     {
-      title: "Cloud Infra-Architecture",
-      fileName: "CloudInfraImg",
-      skills: [
-        "⚡ Experience working on multiple cloud platforms",
-        "⚡ Experience hosting and managing websites",
-        "⚡ Experience with Continuous Integration",
+      title: "Backend",
+      description: {
+        en: "APIs and business logic that are maintainable and tested.",
+        de: "Wartbare, getestete APIs und Geschäftslogik.",
+      },
+      items: [
+        { name: "Java", icon: "logos:java" },
+        { name: "Spring Boot", icon: "logos:spring-icon" },
+        { name: "Kotlin", icon: "logos:kotlin-icon" },
+        { name: "Node.js", icon: "logos:nodejs-icon" },
+        { name: "Python", icon: "logos:python" },
       ],
-      softwareSkills: [
-        {
-          skillName: "AWS",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: {
-            color: "#FF9900",
-          },
-        },
-        {
-          skillName: "Heroku",
-          fontAwesomeClassname: "simple-icons:heroku",
-          style: {
-            color: "#6863A6",
-          },
-        },
-        {
-          skillName: "Firebase",
-          fontAwesomeClassname: "simple-icons:firebase",
-          style: {
-            color: "#FFCA28",
-          },
-        },
-        {
-          skillName: "PostgreSQL",
-          fontAwesomeClassname: "simple-icons:postgresql",
-          style: {
-            color: "#336791",
-          },
-        },
-        {
-          skillName: "MongoDB",
-          fontAwesomeClassname: "simple-icons:mongodb",
-          style: {
-            color: "#47A248",
-          },
-        },
-        {
-           skillName: "Docker",
-           fontAwesomeClassname: "simple-icons:docker",
-           style: {
-             color: "#1488C6",
-           },
-         },
-        {
-          skillName: "GitHub Actions",
-          fontAwesomeClassname: "simple-icons:github",
-          style: {
-            color: "#5b77ef",
-          },
-        },
+    },
+    {
+      title: { en: "Databases", de: "Datenbanken" },
+      description: {
+        en: "Relational and document-based data modeling.",
+        de: "Relationale und dokumentbasierte Datenmodellierung.",
+      },
+      items: [
+        { name: "PostgreSQL", icon: "logos:postgresql" },
+        { name: "MySQL", icon: "simple-icons:mysql", color: "#4479A1" },
+        { name: "MongoDB", icon: "logos:mongodb-icon" },
+        { name: "Firebase", icon: "simple-icons:firebase", color: "#FFCA28" },
+      ],
+    },
+    {
+      title: "Cloud & DevOps",
+      description: {
+        en: "Hosting, containers and automated pipelines.",
+        de: "Hosting, Container und automatisierte Pipelines.",
+      },
+      items: [
+        { name: "AWS", icon: "simple-icons:amazonaws", color: "#FF9900" },
+        { name: "Docker", icon: "logos:docker-icon" },
+        { name: "GitHub Actions", icon: "simple-icons:githubactions", color: "#2088FF" },
+        { name: "Git", icon: "logos:git-icon" },
+        { name: "Linux", icon: "logos:linux-tux" },
+        { name: "Heroku", icon: "simple-icons:heroku", color: "#9E7CE0" },
+      ],
+    },
+    {
+      title: { en: "More", de: "Weiteres" },
+      description: {
+        en: "Mobile, 3D and tooling.",
+        de: "Mobile, 3D und Tools.",
+      },
+      items: [
+        { name: "SwiftUI", icon: "logos:swift" },
+        { name: "Unreal Engine", icon: "simple-icons:unrealengine" },
+        { name: "Postman", icon: "logos:postman-icon" },
       ],
     },
   ],
 };
 
 const degrees = {
+  title: { en: "Education", de: "Ausbildung" },
+  subtitle: {
+    en: "Studies and certifications",
+    de: "Studium und Zertifikate",
+  },
+  description: {
+    en: "My academic background in media and computer science, including an international exchange semester in Finland.",
+    de: "Mein akademischer Werdegang in Medien und Informatik – inklusive eines Auslandssemesters in Finnland.",
+  },
   degrees: [
     {
-      title: "HTW University of Applied Sciences Berlin",
-      subtitle: "Master in International Media and Computing",
+      title: "HTW Berlin – University of Applied Sciences",
+      subtitle: {
+        en: "Master's in International Media and Computing",
+        de: "Master International Media and Computing",
+      },
       logo_path: "SRM_Logo.png",
       alt_name: "HTW Berlin",
-      duration: "Apr 2024 - Present",
+      duration: { en: "Apr 2024 – Present", de: "Apr. 2024 – heute" },
       descriptions: [
-        "⚡  After completing my Bachelor's degree, I embarked on pursuing a Master's degree to further enrich my knowledge base and engage in a broader spectrum of projects.",
-        // "⚡ I have studied core subjects like Data Structures, DBMS, Networking, Security, etc.",
-        // "⚡ I have also completed various online courses for Backend , Web , Mobile App Development, etc.",
-        // "⚡ I have implemented several projects based on what I've learnt under my Computer Engineering course. ",
+        {
+          en: "Deepening my knowledge in software engineering and media computing while working on a broad range of projects.",
+          de: "Vertiefung in Software Engineering und Medieninformatik sowie Mitarbeit an vielfältigen Projekten.",
+        },
       ],
       website_link: "https://www.htw-berlin.de/",
     },
     {
-      title: "HTW University of Applied Sciences Berlin",
-      subtitle: "Bachelors in International Media and Computing",
+      title: "HTW Berlin – University of Applied Sciences",
+      subtitle: {
+        en: "Bachelor's in International Media and Computing",
+        de: "Bachelor International Media and Computing",
+      },
       logo_path: "SRM_Logo.png",
       alt_name: "HTW Berlin",
-      duration: "Apr 2019 - Nov 2023",
+      duration: { en: "Apr 2019 – Nov 2023", de: "Apr. 2019 – Nov. 2023" },
       descriptions: [
-        "⚡  Completed my Bachelor's degree in International Media and Computing, with a focus on web and software development.",
-        // "⚡ I have studied core subjects like Data Structures, DBMS, Networking, Security, etc.",
-        // "⚡ I have also completed various online courses for Backend , Web , Mobile App Development, etc.",
-        // "⚡ I have implemented several projects based on what I've learnt under my Computer Engineering course. ",
+        {
+          en: "Focus on web and software development.",
+          de: "Schwerpunkt Web- und Softwareentwicklung.",
+        },
       ],
       website_link: "https://www.htw-berlin.de/",
     },
     {
       title: "South-Eastern Finland University of Applied Sciences (Xamk)",
-      subtitle: "Exchange Program in Computer Science",
+      subtitle: {
+        en: "Exchange semester in Computer Science",
+        de: "Auslandssemester in Informatik",
+      },
       logo_path: "img_4.png",
-      alt_name: "XAMK Mikkeli",
-      duration: "Jan 2023 - Jul 2023",
+      alt_name: "Xamk Mikkeli",
+      duration: { en: "Jan 2023 – Jul 2023", de: "Jan. 2023 – Juli 2023" },
       descriptions: [
-        "⚡  Successfully completed 5 computer science courses at Xamk during my exchange semester in Finland – a very valuable international experience.",
-        // "⚡ I have studied core subjects like Data Structures, DBMS, Networking, Security, etc.",
-        // "⚡ I have also completed various online courses for Backend , Web , Mobile App Development, etc.",
-        // "⚡ I have implemented several projects based on what I've learnt under my Computer Engineering course. ",
+        {
+          en: "Completed five computer science courses during my exchange in Mikkeli – a valuable international experience.",
+          de: "Fünf Informatik-Kurse während des Austauschs in Mikkeli abgeschlossen – eine wertvolle internationale Erfahrung.",
+        },
       ],
       website_link: "https://www.xamk.fi/en/frontpage/",
     },
   ],
 };
 
+// Add certificates here to show them on the education page, e.g.
+// { title: "...", subtitle: "...", logo_path: "google_logo.png",
+//   certificate_link: "https://...", alt_name: "...", color_code: "#2AAFED" }
 const certifications = {
-  certifications: [
-    /*
-  {
-    title: "Google Cloud",
-    subtitle: "Google Cloud Training",
-    logo_path: "google_logo.png",
-    certificate_link:
-      "https://drive.google.com/file/d/1r0hYt8Pp0N0u_4Tg-poMF1Qv3LkoKVAP/view",
-    alt_name: "MongoDB University",
-    // color_code: "#2AAFED",
-    color_code: "#2AAFED",
-  },
-  {
-    title: "Hackathon",
-    subtitle: "Backyard Hacks 2.0",
-    logo_path: "hackathon1.png",
-    // certificate_link:
-    //   "https://drive.google.com/file/d/1Y-HT1flWDfeyfnfqVr3ubNgGIcnuUEYt/view?usp=sharing",
-    alt_name: "hackathon",
-    color_code: "#f47e2c",
-  },
-  {
-    title: "Hackathon",
-    subtitle: "HyperHacks",
-    logo_path: "hackathon2.png",
-    // certificate_link:
-    //   "https://drive.google.com/file/d/1Y-HT1flWDfeyfnfqVr3ubNgGIcnuUEYt/view?usp=sharing",
-    alt_name: "hackathon",
-    color_code: "#E2405F",
-  },
-  // {
-  //   title: "A300: Atlas Security",
-  //   subtitle: "MongoDB University",
-  //   logo_path: "mongo.png",
-  //   certificate_link:
-  //     "https://drive.google.com/file/d/12u_tkvhgB-K2TIm-RDdJOwYbQ9ccqiqA/view?usp=sharing",
-  //   alt_name: "MongoDB University",
-  //   // color_code: "#F6B808",
-  //   color_code: "#47A048",
-  // },
-  {
-    title: "Contributor's Hack",
-    subtitle: "Hakin Codes",
-    logo_path: "HakinCodes.jfif",
-    certificate_link:
-      "https://drive.google.com/file/d/1xvyy1M05lQN-s2VKw_Qvz6E7rPwrK2qm/view?usp=sharing",
-    alt_name: "Opensource Event",
-    color_code: "#fefd7b",
-  },
-  // {
-  //   title: "MLH Local Hack Day: Build",
-  //   subtitle: "Major League Hacking",
-  //   logo_path: "mlh-logo.svg",
-  //   certificate_link:
-  //     "https://drive.google.com/file/d/1ws7g2Oepu76vDFir6SvR_emFAMSkB2ZQ/view?usp=sharing",
-  //   alt_name: "Google",
-  //   color_code: "#fe0037",
-  // },
-  {
-    title: "Competitive Programming",
-    subtitle: "Reply Challenges",
-    logo_path: "Reply.jfif",
-    certificate_link:
-      "https://drive.google.com/file/d/1KamrXJPTrF3zfMuEerbSnFUjOkt-agKT/view",
-    alt_name: "Reply",
-    color_code: "#2AAFED",
-  },
-  {
-    title: "Competitive Programming",
-    subtitle: "Google Hash Code",
-    logo_path: "google_logo.png",
-    certificate_link:
-      "https://drive.google.com/file/d/1sD6GS8f2Fh5MHMWlf5DhXoMhu4mykW-f/view",
-    alt_name: "Reply",
-    color_code: "#2AAFED",
-  },
-  {
-    title: "Training",
-    subtitle: "30 Days of Open Source",
-    logo_path: "CFC.jfif",
-    certificate_link:
-      "https://drive.google.com/file/d/1SAKHjKisJIY3-FRZQGKLusdsGDusXAjX/view",
-    alt_name: "Postman",
-    // color_code: "#f36c3d",
-    color_code: "#a60000",
-  },
-  {
-    title: "Training",
-    subtitle: "Git Learning",
-    logo_path: "Progate.png",
-    certificate_link:
-      "https://drive.google.com/file/d/1sD6GS8f2Fh5MHMWlf5DhXoMhu4mykW-f/view",
-    alt_name: "Reply",
-    color_code: "#88e7ce",
-  },
-  // color_code: "#8C151599",
-  // color_code: "#7A7A7A",
-  // color_code: "#0C9D5899",
-  // color_code: "#C5E2EE",
-  // color_code: "#ffc475",
-  // color_code: "#g",
-  // color_code: "#ffbfae",
-  // color_code: "#fffbf3",
-  // color_code: "#b190b0",
-
- */
-  ],
-
-
+  certifications: [],
 };
 
 // Experience Page
 const experience = {
-  title: "Experience",
-  subtitle: "Work, Internship and Volunteership",
-  description:
-    "I have worked as a Full Stack Developer at adesso and gained earlier experience as a working student and intern in web development. I enjoy building complete solutions from frontend to backend and sharing knowledge with others.",
-  header_image_path: "experience.svg",
+  title: { en: "Experience", de: "Erfahrung" },
+  subtitle: {
+    en: "Work, student jobs and internships",
+    de: "Beruf, Werkstudium und Praktikum",
+  },
+  description: {
+    en: "From my first internship to client projects at adesso: I enjoy building complete solutions from frontend to backend and sharing knowledge within the team.",
+    de: "Vom ersten Praktikum bis zu Kundenprojekten bei adesso: Ich baue gerne vollständige Lösungen vom Frontend bis zum Backend und teile mein Wissen im Team.",
+  },
   sections: [
     {
-      title: "Work Experience",
+      title: { en: "Work Experience", de: "Berufserfahrung" },
       experiences: [
         {
           title: "Full Stack Developer",
-          company: "Adesso",
+          company: "adesso SE",
           company_url: "https://www.adesso.de",
           logo_path: "img_5.png",
-          duration: "Feb 2025 - Aug 2026",
-          location: "On-site",
-          description: `Worked at adesso as a Full Stack Developer on a variety of client-facing and internal projects. Collaborated closely with customers to deliver tailored solutions and contributed to in-house initiatives that drive innovation across the company.`,
-          // "Created Front end of Yearn Financial Mutual Funds website. also degined simple web application for better user experience, designed DB Schemas as well.",
+          duration: { en: "Feb 2025 – Aug 2026", de: "Feb. 2025 – Aug. 2026" },
+          location: { en: "On-site", de: "Vor Ort" },
+          description: {
+            en: "Developed features across frontend and backend for client-facing and internal projects. Worked closely with customers to understand requirements and deliver tailored solutions, and contributed to in-house initiatives driving innovation across the company.",
+            de: "Entwicklung von Features im Frontend und Backend für Kunden- und interne Projekte. Enge Zusammenarbeit mit Kunden, um Anforderungen zu verstehen und passgenaue Lösungen zu liefern, sowie Mitarbeit an internen Innovationsinitiativen.",
+          },
           color: "#0077cf",
         },
         {
-          title: "Web developer (student work)",
+          title: {
+            en: "Web Developer (Working Student)",
+            de: "Webentwickler (Werkstudent)",
+          },
           company: "Home Klick GmbH",
           company_url: "https://home-klick.de/",
           logo_path: "img.png",
-          duration: "Aug 2022 - Dec 2022",
-          location: "On-site",
-          description: `Developed predictive models and deployed them on a full-stack website using WordPress and React.`,
-          // "Created Front end of Yearn Financial Mutual Funds website. also degined simple web application for better user experience, designed DB Schemas as well.",
+          duration: { en: "Aug 2022 – Dec 2022", de: "Aug. 2022 – Dez. 2022" },
+          location: { en: "On-site", de: "Vor Ort" },
+          description: {
+            en: "Developed predictive models and integrated them into a full-stack website built with WordPress and React.",
+            de: "Entwicklung von Vorhersagemodellen und deren Integration in eine Full-Stack-Webseite auf Basis von WordPress und React.",
+          },
           color: "#FF4D00",
         },
         {
-          title: "Internationalization and Localization (student work)",
+          title: {
+            en: "Internationalization & Localization (Student Assistant)",
+            de: "Internationalisierung & Lokalisierung (studentische Hilfskraft)",
+          },
           company: "HTW Berlin",
           company_url: "https://www.htw-berlin.de/",
           logo_path: "SRM_Logo.png",
-          duration: "Nov 2021 - Feb 2022",
+          duration: { en: "Nov 2021 – Feb 2022", de: "Nov. 2021 – Feb. 2022" },
           location: "Remote",
-          description: `Internationalization and localization of the entire 'German International University of Applied Sciences' project.`,
-          // "I worked on the Dashboard project which helps users track their activities while using Walo Application. I also worked on Ocean Inventory Application and it's Admin panel Backend as well as on Ocean Inventory Admin Front-end using React and also worked on Walo Admin Backend.",
+          description: {
+            en: "Internationalized and localized the entire 'German International University of Applied Sciences' project.",
+            de: "Internationalisierung und Lokalisierung des gesamten Projekts 'German International University of Applied Sciences'.",
+          },
           color: "#6bc100",
         },
-
       ],
     },
     {
-      title: "Internship",
+      title: { en: "Internship", de: "Praktikum" },
       experiences: [
         {
-          title: "Web developer",
+          title: { en: "Web Developer (Intern)", de: "Webentwickler (Praktikant)" },
           company: "Home Klick GmbH",
           company_url: "https://home-klick.de/",
           logo_path: "img.png",
-          duration: "Apr 2022 - Aug 2022",
+          duration: { en: "Apr 2022 – Aug 2022", de: "Apr. 2022 – Aug. 2022" },
           location: "Berlin",
-          description:
-            "Built a configurator to explore virtual apartments, customize them and display the current base price and surcharges (communication between React, Unreal Engine and the server).",
+          description: {
+            en: "Built a configurator for exploring and customizing virtual apartments with live base prices and surcharges – connecting React, Unreal Engine and the server.",
+            de: "Entwicklung eines Konfigurators, mit dem virtuelle Wohnungen erkundet und angepasst werden können, inklusive Live-Anzeige von Grundpreis und Aufpreisen – Kommunikation zwischen React, Unreal Engine und Server.",
+          },
           color: "#4285F4",
         },
       ],
@@ -485,26 +347,29 @@ const experience = {
   ],
 };
 
-// Pictures Page
+// Projects Page
 const projectsHeader = {
-  title: "Projects",
-  description:
-    "My projects use a wide range of modern technologies – from React frontends and Node.js backends to Python tools. Below is a selection of my work.",
+  title: { en: "Projects", de: "Projekte" },
+  description: {
+    en: "A selection of projects I've built – from React frontends and Node.js backends to Python tools.",
+    de: "Eine Auswahl meiner Projekte – von React-Frontends und Node.js-Backends bis zu Python-Tools.",
+  },
   avatar_image_path: "projects_image.svg",
 };
 
 // Contact Page
 const contactPageData = {
   contactSection: {
-    title: "Contact Me",
+    title: { en: "Let's work together", de: "Lass uns zusammenarbeiten" },
     profile_image_path: "profile_photo_2.jpeg",
-    description:
-      "You can contact me at the places mentioned below. I will try to get back to you as fast as I can. ",
+    description: {
+      en: "I'm currently open to new positions as a Full Stack or Software Developer. Whether you have a job opportunity, a project or just a question – feel free to reach out. I'll get back to you as soon as possible.",
+      de: "Ich bin aktuell offen für neue Positionen als Full Stack oder Software Developer. Ob Jobangebot, Projekt oder einfach eine Frage – schreib mir gerne. Ich melde mich so schnell wie möglich.",
+    },
   },
   blogSection: {
     title: "",
-    subtitle:
-      "",
+    subtitle: "",
     link: "",
     avatar_image_path: "",
   },
@@ -512,361 +377,60 @@ const contactPageData = {
 
 const projects = {
   data: [
-     {
-      id: "0",
+    {
+      id: "allmende",
       name: "Allmende",
       url: "https://github.com/allmende-app",
-      description:
-        "Allmende is a social network app, where you can share your interest in nature with other common-minded people and learn about local nature.",
+      description: {
+        en: "A social network for nature lovers: share your observations with like-minded people and learn more about the nature around you.",
+        de: "Ein soziales Netzwerk für Naturbegeisterte: Beobachtungen mit Gleichgesinnten teilen und mehr über die Natur in der Umgebung lernen.",
+      },
       languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "JavaScript",
-          iconifyClass: "logos-javascript",
-        },
-        {
-          name: "Java",
-          iconifyClass: "logos-java",
-
-        },
-        {
-          name: "Heroku",
-          iconifyClass: "logos-heroku",
-
-        },
+        { name: "JavaScript", iconifyClass: "logos:javascript" },
+        { name: "Java", iconifyClass: "logos:java" },
+        { name: "HTML5", iconifyClass: "logos:html-5" },
+        { name: "CSS3", iconifyClass: "logos:css-3" },
+        { name: "Heroku", iconifyClass: "simple-icons:heroku", color: "#9E7CE0" },
       ],
     },
     {
-      id: "1",
-      name: "Youtube Downloader",
-      url: "https://github.com/salim290/Youtube-Downloader",
-      description:
-        "A desktop GUI which can be used to download youtube videos and playlist with desired quality and type on desktop.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "2",
-      name: "HTW Share ",
+      id: "htw-share",
+      name: "HTW Share",
       url: "https://github.com/CarolineLuz/htw-share",
-      description:
-        "The goal of this project is a fully working application for the HTW Berlin, where you can borrow and lend tools, in order to reduce the buying behaviour, making things not go to waste.",
+      description: {
+        en: "A platform for HTW Berlin where students can borrow and lend tools – reducing unnecessary purchases and waste.",
+        de: "Eine Plattform für die HTW Berlin, auf der Studierende Werkzeuge verleihen und ausleihen können – weniger Neukäufe, weniger Verschwendung.",
+      },
       languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "JavaScript",
-          iconifyClass: "logos-javascript",
-        },
-        {
-          name: "ReactJS",
-          iconifyClass: "logos-react",
-        },
-        {
-          name: "NodeJS",
-          iconifyClass: "logos-nodejs",
-        },
-      ],
-    },
-      /*
-    {
-      id: "3",
-      name: "Event Scheduler",
-      url: "https://github.com/salim290/Event-Scheduler",
-      description:
-        "It is an all-purpose scheduler software. It is designed to monitor all the activities and give appropriate reminders for them.",
-      languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "JavaScript",
-          iconifyClass: "logos-javascript",
-        },
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Flask",
-          iconifyClass: "cib-flask",
-        },
+        { name: "React", iconifyClass: "logos:react" },
+        { name: "Node.js", iconifyClass: "logos:nodejs-icon" },
+        { name: "JavaScript", iconifyClass: "logos:javascript" },
+        { name: "HTML5", iconifyClass: "logos:html-5" },
+        { name: "CSS3", iconifyClass: "logos:css-3" },
       ],
     },
     {
-      id: "4",
-      name: "Movie Reccomendation System",
-      url: "https://github.com/salim290/Movie-Recommendation-Systems",
-      description:
-        "Made three python kernels explaining and implementing the three different types of movie recommender systems.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Jupyter Notebook",
-          iconifyClass: "logos-jupyter",
-        },
-      ],
+      id: "youtube-downloader",
+      name: "YouTube Downloader",
+      url: "https://github.com/salim290/Youtube-Downloader",
+      description: {
+        en: "A desktop app with a graphical interface for downloading YouTube videos and playlists in the desired quality and format.",
+        de: "Eine Desktop-App mit grafischer Oberfläche zum Herunterladen von YouTube-Videos und Playlists in gewünschter Qualität und Format.",
+      },
+      languages: [{ name: "Python", iconifyClass: "logos:python" }],
     },
     {
-      id: "3",
-      name: "Login Authenticator",
-      url: "https://github.com/salim290/Login-Authenticator",
-      description: "Made a template for a Login Authenticator using Flask ",
-      languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Flask",
-          iconifyClass: "cib-flask",
-        },
-      ],
-    },
-    {
-      id: "4",
-      name: "Calculator",
-      url: "https://github.com/salim290/Calculator",
-      description:
-        "Made a GUI based Calculator. Also made an executable file for the project which can be downloaded and used by anyone on their personal computer.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "5",
-      name: "Notepad",
-      url: "https://github.com/salim290/Notepad",
-      description:
-        "Made a GUI based Notepad. Also made an executable file for the project which can be downloaded and used by anyone on their personal computer.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "6",
-      name: "Tetris",
-      url: "https://github.com/salim290/Tetris",
-      description: "Made a GUI based arcade game Tetris using pygame.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "7",
-      name: "Steganography",
-      url: "https://github.com/salim290/Steganography",
-      description:
-        "A CLI tool to conceal messages within a file, text, image, or video.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "OpenCV",
-          iconifyClass: "logos-opencv",
-        },
-      ],
-    },
-    {
-      id: "8",
-      name: "Mini Paint",
-      url: "https://github.com/salim290/Mini-Paint",
-      description: "GUI based Mini Paint Application.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "9",
-      name: "Speedtest",
-      url: "https://github.com/salim290/Speed-test",
-      description:
-        "An internet speed testing application which can notify about the download speed, upload speed, and also the reaction time of the connection.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "10",
-      name: "Cat Classifier",
-      url: "https://github.com/salim290/Cat-Classifier",
-      description:
-        "Binary Cat Classifier made by hard coding Neural Networks in Python without using libraries such as Tensorflow or keras.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Jupyter Notebook",
-          iconifyClass: "logos-jupyter",
-        },
-      ],
-    },
-    {
-      id: "11",
-      name: "Snake",
-      url: "https://github.com/salim290/Snake",
-      description:
-        "A snake game which covers all the basic features like score, high score and an automated speed increase simultaneously when the snake eats the food.",
-      languages: [
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-      ],
-    },
-    {
-      id: "12",
-      name: "Score Predictor",
-      url: "https://score-predictor-app.herokuapp.com/",
-      description:
-        "Predicts students score based on the number of hours the student puts in it.",
-      languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "JavaScript",
-          iconifyClass: "logos-javascript",
-        },
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Flask",
-          iconifyClass: "cib-flask",
-        },
-        {
-          name: "Jupyter Notebook",
-          iconifyClass: "logos-jupyter",
-        },
-      ],
-    },
-    {
-      id: "13",
-      name: "Blood Donation Predictor",
-      url: "https://blood-donation-predictor-app.herokuapp.com/",
-      description:
-        "Predicts if one is ready to donate blood based on the user's blood donation history.",
-      languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Jupyter Notebook",
-          iconifyClass: "logos-jupyter",
-        },
-      ],
-    },
-    {
-      id: "14",
-      name: "Credit-Card Default Predictor",
-      url: "https://default-predictor-app.herokuapp.com/",
-      description:
-        "Predicts whether user's credit card would be defaulted or not based on the user's bank statements and history.",
-      languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "Python",
-          iconifyClass: "logos-python",
-        },
-        {
-          name: "Jupyter Notebook",
-          iconifyClass: "logos-jupyter",
-        },
-      ],
-    },*/
-    {
-      id: "15",
+      id: "portfolio",
       name: "Portfolio Website",
       url: "https://github.com/salim290/Portfolio-main",
-      description: "The website you are looking at right now – built with React. 😉",
+      description: {
+        en: "The website you're looking at right now – bilingual, with light and dark mode, built with React.",
+        de: "Die Webseite, die du gerade ansiehst – zweisprachig, mit hellem und dunklem Design, gebaut mit React.",
+      },
       languages: [
-        {
-          name: "HTML5",
-          iconifyClass: "vscode-icons:file-type-html",
-        },
-        {
-          name: "CSS3",
-          iconifyClass: "vscode-icons:file-type-css",
-        },
-        {
-          name: "JavaScript",
-          iconifyClass: "logos-javascript",
-        },
-        {
-          name: "ReactJS",
-          iconifyClass: "logos-react",
-        },
+        { name: "React", iconifyClass: "logos:react" },
+        { name: "JavaScript", iconifyClass: "logos:javascript" },
+        { name: "CSS3", iconifyClass: "logos:css-3" },
       ],
     },
   ],
@@ -874,7 +438,9 @@ const projects = {
 
 export {
   settings,
+  ui,
   greeting,
+  about,
   socialMediaLinks,
   skills,
   degrees,

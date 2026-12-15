@@ -1,220 +1,89 @@
-.contact-main {
-  width: 100%;
-}
-
-.basic-contact {
-  margin-left: 5%;
-  margin-right: 5%;
-}
-
-.contact-heading-div {
-  display: flex;
-}
-
-.blog-heading-div {
-  display: flex;
-}
-
-.address-heading-div {
-  display: flex;
-  margin-top: 80px;
-}
-
-.blog-heading-div > * {
-  flex: 1;
-}
-
-.contact-heading-div > * {
-  flex: 1;
-}
-
-.address-heading-div > * {
-  flex: 1;
-}
-
-.contact-heading-img-div {
-  margin-left: 13%;
-  margin-bottom: 8%;
-  margin-top: 4%;
-}
-
-.profile-pic {
-  box-shadow: 0 5px 15px #353535;
-  border-radius: 4px;
-}
-
-.blog-heading-img-div {
+.contact-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
   align-items: center;
-  justify-content: center;
+  padding: 40px;
 }
 
-.contact-heading-text-div {
-  text-align: center;
+.contact-photo-wrap {
+  border-radius: 24px;
+  padding: 5px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
 }
 
-.blog-heading-text-div {
-  text-align: center;
+.contact-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
 }
 
-.address-heading-text-div {
-  text-align: center;
-}
-
-.contact-heading-img-div > * {
-  max-width: 100%;
-  height: auto;
-}
-
-.blog-heading-img-div > * {
-  max-width: 100%;
-  height: auto;
-}
-
-.contact-heading-text {
-  font-size: 56px;
-  font-weight: 400;
-  font-family: "Google Sans Medium";
+.contact-title {
+  font-family: "Google Sans Bold";
+  font-size: clamp(32px, 4.5vw, 46px);
   line-height: 1.1;
-  text-align: center;
-  margin-top: 60px;
+  letter-spacing: -1px;
+  margin: 18px 0 14px;
+  color: var(--text);
 }
 
-.blog-heading-text {
-  font-size: 56px;
-  font-weight: 400;
-  font-family: "Google Sans Medium";
-  line-height: 1.1;
-  text-align: center;
-  margin-top: 40px;
+.contact-description {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 20px;
 }
 
-.address-heading-text {
-  font-size: 30px;
-  font-family: "Google Sans Regular";
-  text-align: center;
-  margin-bottom: 10px;
-}
-
-.contact-header-detail-text {
-  font-size: 20px;
-  line-height: 30px;
-  margin-top: 0px;
-  margin-left: 20px;
-  margin-right: 20px;
+.contact-mail,
+.contact-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
   font-family: "Google Sans Medium";
 }
 
-.blog-header-detail-text {
-  font-size: 20px;
-  line-height: 30px;
-  margin-top: 0px;
-  margin-left: 20px;
-  margin-right: 20px;
-  font-family: "Google Sans Medium";
-}
-
-.general-btn-div {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.blogsite-btn-div {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.address-btn-div {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-top: 0;
-}
-
-.general-btn {
+.contact-mail {
+  color: var(--accent);
   text-decoration: none;
-  color: rgba(255, 255, 255, 1);
-  padding: 15px 15px;
-  margin-top: 25px;
-  border-radius: 4px;
-  border-width: 0px;
-  width: 200px;
-  height: 50px;
-  font-weight: bold;
-  font-family: "Google Sans Regular";
-  font-size: 17px;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
+  word-break: break-all;
 }
 
-@media (max-width: 1380px) {
-  .contact-heading-text {
-    font-size: 50px;
-    margin-top: 60px;
-  }
-
-  .blog-heading-text {
-    font-size: 50px;
-    margin-top: 40px;
-  }
+.contact-mail:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
-@media (max-width: 768px) {
-  .contact-heading-text {
-    font-size: 30px;
-    margin-top: 0px;
-  }
+.contact-location {
+  color: var(--muted);
+}
 
-  .blog-heading-text {
-    font-size: 30px;
-    margin-top: 0px;
-  }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
 
-  .contact-heading-img-div {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .address-heading-text {
-    font-size: 20px;
-  }
-
-  .blog-heading-div {
-    flex-direction: column-reverse;
-    margin-top: 60px;
-  }
-
-  .address-heading-div {
-    flex-direction: column;
-    margin-top: 60px;
-  }
-
-  .blog-heading-text-div {
-    margin-top: 40px;
-  }
-
-  .address-heading-text-div {
-    margin-top: 40px;
-  }
-
-  .contact-heading-div {
-    flex-direction: column;
-  }
-
-  .contact-header-detail-text {
-    font-size: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    line-height: normal;
+@media (max-width: 880px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px;
     text-align: center;
   }
 
-  .blog-header-detail-text {
-    font-size: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    line-height: normal;
-    text-align: center;
+  .contact-photo-wrap {
+    width: min(240px, 70vw);
+    margin: 0 auto;
+  }
+
+  .contact-mail,
+  .contact-location,
+  .contact-actions,
+  .contact-text .social-media-div {
+    justify-content: center;
   }
 }

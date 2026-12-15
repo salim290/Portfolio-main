@@ -1,17 +1,20 @@
 import React from "react";
 import "./Footer.css";
-import { Fade } from "react-reveal";
-import { greeting } from "../../portfolio.js";
-/* eslint-disable jsx-a11y/accessible-emoji */
+import { greeting, ui } from "../../portfolio.js";
+import SocialMedia from "../socialMedia/SocialMedia";
+import { useLang } from "../../i18n";
 
-export default function Footer(props) {
+export default function Footer() {
+  const { t } = useLang();
   return (
-    <div className="footer-div">
-      <Fade>
-        <p className="footer-text" style={{ color: props.theme.secondaryText }}>
-          Made with <span role="img">❤️</span> by {greeting.title2}
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <p className="footer-text">
+          © {new Date().getFullYear()} {greeting.full_name} ·{" "}
+          {t(ui.footer.builtWith)}
         </p>
-      </Fade>
-    </div>
+        <SocialMedia />
+      </div>
+    </footer>
   );
 }

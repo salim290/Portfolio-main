@@ -1,66 +1,57 @@
 import React from "react";
 import "./ExperienceCard.css";
+import { Fade } from "react-reveal";
+import { useLang } from "../../i18n";
 
-function ExperienceCard(props) {
-  const experience = props.experience;
-  const theme = props.theme;
+function ExperienceCard({ experience }) {
+  const { t } = useLang();
+
   return (
-    <div
-      className="experience-card"
-      style={{
-        border: `1px solid ${experience["color"]}`,
-        backgroundColor: theme.imageDark,
-      }}
-    >
-      <div className="experience-card-logo-div">
-        <img
-          className="experience-card-logo"
-          src={require(`../../assests/images/${experience["logo_path"]}`)}
-          alt=""
-        />
-      </div>
-      <div className="experience-card-body-div">
-        <div className="experience-card-header-div">
-          <div className="experience-card-heading-left">
-            <h3 className="experience-card-title" style={{ color: theme.text }}>
-              {experience["title"]}
-            </h3>
-            <p
-              className="experience-card-company"
-              style={{ color: theme.secondaryText }}
-            >
-              <a
-                href={experience["company_url"]}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {experience["company"]}
-              </a>
+    <li className="timeline-item">
+      <span
+        className="timeline-dot"
+        style={{ borderColor: experience.color }}
+        aria-hidden="true"
+      />
+      <Fade bottom duration={700} distance="20px">
+        <article className="card card-hover experience-card">
+          <div className="experience-card-logo-div">
+            <img
+              className="experience-card-logo"
+              src={require(`../../assests/images/${experience.logo_path}`)}
+              alt={experience.company}
+            />
+          </div>
+          <div className="experience-card-body">
+            <div className="experience-card-header">
+              <div>
+                <h3 className="experience-card-title">
+                  {t(experience.title)}
+                </h3>
+                <a
+                  className="experience-card-company"
+                  href={experience.company_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {experience.company}
+                </a>
+              </div>
+              <div className="experience-card-meta">
+                <span className="chip">{t(experience.duration)}</span>
+                <span className="experience-card-location">
+                  <i className="fas fa-map-marker-alt" aria-hidden="true" />{" "}
+                  {t(experience.location)}
+                </span>
+              </div>
+            </div>
+            <p className="experience-card-description">
+              {t(experience.description)}
             </p>
           </div>
-          <div className="experience-card-heading-right">
-            <p
-              className="experience-card-duration"
-              style={{ color: theme.secondaryText }}
-            >
-              {experience["duration"]}
-            </p>
-            <p
-              className="experience-card-location"
-              style={{ color: theme.secondaryText }}
-            >
-              {experience["location"]}
-            </p>
-          </div>
-        </div>
-        <p
-          className="experience-card-description"
-          style={{ color: theme.text }}
-        >
-          {experience["description"]}
-        </p>
-      </div>
-    </div>
+        </article>
+      </Fade>
+    </li>
   );
 }
 

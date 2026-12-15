@@ -1,63 +1,49 @@
 import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import PageHeader from "../../components/pageHeader/PageHeader";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
-import { Fade } from "react-reveal";
-import { projectsHeader, projects } from "../../portfolio.js";
+import { projectsHeader, projects, socialMediaLinks, ui } from "../../portfolio.js";
 import "./Projects.css";
 import ProjectsImg from "./ProjectsImg";
-import { style } from "glamor";
+import { useLang } from "../../i18n";
 
 function Projects(props) {
   const theme = props.theme;
-
-  const styles = style({
-    backgroundColor: `${theme.accentBright}`,
-    ":hover": {
-      boxShadow: `0 5px 15px ${theme.accentBright}`,
-    },
-  });
+  const { t } = useLang();
 
   return (
-    <div className="projects-main">
+    <div className="page">
       <Header theme={theme} setTheme={props.setTheme} />
-      <div className="basic-projects">
-        <Fade bottom duration={2000} distance="40px">
-          <div className="projects-heading-div">
-            <div className="projects-heading-img-div">
-              <ProjectsImg theme={theme} />
+      <main>
+        <PageHeader
+          eyebrow="Portfolio"
+          title={t(projectsHeader.title)}
+          description={t(projectsHeader.description)}
+          image={<ProjectsImg theme={theme} />}
+        />
+        <section className="section projects-section">
+          <div className="container">
+            <div className="projects-grid">
+              {projects.data.map((repo) => (
+                <ProjectCard key={repo.id} repo={repo} theme={theme} />
+              ))}
             </div>
-            <div className="projects-heading-text-div">
-              <h1
-                className="projects-heading-text"
-                style={{ color: theme.text }}
+            <div className="projects-more">
+              <a
+                className="btn btn-primary"
+                href={socialMediaLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {projectsHeader.title}
-              </h1>
-              <p
-                className="projects-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {projectsHeader["description"]}
-              </p>
+                <i className="fab fa-github" aria-hidden="true" />
+                {t(ui.buttons.github)}
+              </a>
             </div>
           </div>
-        </Fade>
-      </div>
-      <div className="repo-cards-div-main">
-        {projects.data.map((repo) => {
-          return <ProjectCard key={repo.id} repo={repo} theme={theme} />;
-        })}
-      </div>
-      <br />
-      <br />
-      <br />
-      <a {...styles} className="general-btn" href="https://github.com/salim290">
-        More Projects (Github)
-      </a>
-      <br />
-      <br />
-      <Footer theme={props.theme} onToggle={props.onToggle} />
+        </section>
+      </main>
+      <Footer theme={theme} />
     </div>
   );
 }

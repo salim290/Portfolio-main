@@ -2,97 +2,79 @@ import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
-import BlogsImg from "./BlogsImg";
 import { Fade } from "react-reveal";
 import "./ContactComponent.css";
-import { greeting, contactPageData } from "../../portfolio.js";
-import { style } from "glamor";
+import {
+  greeting,
+  contactPageData,
+  socialMediaLinks,
+  ui,
+} from "../../portfolio.js";
+import { useLang } from "../../i18n";
 
 const ContactData = contactPageData.contactSection;
-const blogSection = contactPageData.blogSection;
 
 function Contact(props) {
   const theme = props.theme;
-
-  const styles = style({
-    backgroundColor: `${theme.accentBright}`,
-    ":hover": {
-      boxShadow: `0 5px 15px ${theme.accentBright}`,
-    },
-  });
+  const { t } = useLang();
 
   return (
-    <div className="contact-main">
+    <div className="page">
       <Header theme={theme} setTheme={props.setTheme} />
-      <div className="basic-contact">
-        <Fade bottom duration={1000} distance="40px">
-          <div className="contact-heading-div">
-            <div className="contact-heading-img-div">
-              <img
-                className="profile-pic"
-                src={require(`../../assests/images/${ContactData["profile_image_path"]}`)}
-                alt=""
-              />
-            </div>
-            <div className="contact-heading-text-div">
-              <h1
-                className="contact-heading-text"
-                style={{ color: theme.text }}
-              >
-                {ContactData["title"]}
-              </h1>
-              <p
-                className="contact-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {ContactData["description"]}
-              </p>
-              <SocialMedia />
-              <br />
-              <br />
-              <a
-                {...styles}
-                className="general-btn"
-                href={greeting.resumeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                See my Resume
-              </a>
-            </div>
-          </div>
-        </Fade>
-        {blogSection.link && (
-          <Fade bottom duration={1000} distance="40px">
-            <div className="blog-heading-div">
-              <div className="blog-heading-text-div">
-                <h1 className="blog-heading-text" style={{ color: theme.text }}>
-                  {blogSection["title"]}
-                </h1>
-                <p
-                  className="blog-header-detail-text subTitle"
-                  style={{ color: theme.secondaryText }}
-                >
-                  {blogSection["subtitle"]}
+      <main className="section">
+        <div className="container">
+          <Fade bottom duration={800} distance="24px">
+            <div className="card contact-card">
+              <div className="contact-photo-wrap">
+                <img
+                  className="contact-photo"
+                  src={require(`../../assests/images/${ContactData.profile_image_path}`)}
+                  alt={greeting.full_name}
+                />
+              </div>
+              <div className="contact-text">
+                <span className="badge">
+                  <span className="badge-dot" />
+                  {t(greeting.availability)}
+                </span>
+                <h1 className="contact-title">{t(ContactData.title)}</h1>
+                <p className="contact-description">
+                  {t(ContactData.description)}
                 </p>
-                <div className="blogsite-btn-div">
+                <a
+                  className="contact-mail"
+                  href={`mailto:${socialMediaLinks.gmail}`}
+                >
+                  <i className="fas fa-envelope" aria-hidden="true" />
+                  {socialMediaLinks.gmail}
+                </a>
+                <p className="contact-location">
+                  <i className="fas fa-map-marker-alt" aria-hidden="true" />
+                  {greeting.location}
+                </p>
+                <div className="contact-actions">
                   <a
-                    {...styles}
-                    className="general-btn"
-                    href={blogSection.link}
+                    className="btn btn-primary"
+                    href={`mailto:${socialMediaLinks.gmail}`}
                   >
-                    Medium Blogs
+                    {t(ui.buttons.sendMail)}
+                  </a>
+                  <a
+                    className="btn btn-outline"
+                    href={greeting.resumeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t(ui.buttons.resume)}
                   </a>
                 </div>
-              </div>
-              <div className="blog-heading-img-div">
-                <BlogsImg theme={theme} />
+                <SocialMedia />
               </div>
             </div>
           </Fade>
-        )}
-      </div>
-      <Footer theme={props.theme} onToggle={props.onToggle} />
+        </div>
+      </main>
+      <Footer theme={theme} />
     </div>
   );
 }
