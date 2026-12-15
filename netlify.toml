@@ -5,5 +5,9 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Strict-Transport-Security = "max-age=31536000"
-    Content-Security-Policy = "upgrade-insecure-requests"
+
+# Erst aktivieren, wenn https://salim-a.de UND https://www.salim-a.de ein gueltiges Zertifikat haben
+# (Netlify > Domain management > HTTPS: Status "Your site has HTTPS enabled").
+# Solange das Zertifikat fehlt, fuehren diese Header zu einer weissen Seite!
+#    Strict-Transport-Security = "max-age=31536000"
+#    Content-Security-Policy = "upgrade-insecure-requests"
