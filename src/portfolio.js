@@ -67,7 +67,7 @@ const greeting = {
     de: "Offen für neue Herausforderungen",
   },
   location: "Berlin, Germany",
-  profile_image_path: "profile_photo_2.jpeg",
+  profile_image_path: "profile_photo_3.jpeg",
   resumeLink:
     "https://drive.google.com/file/d/1HG8j4az40vUwm-FPNgb9OBLyMY7a8hQv/view?usp=sharing",
   mail: "mailto:salimalkhodor@gmail.com",
@@ -361,7 +361,7 @@ const projectsHeader = {
 const contactPageData = {
   contactSection: {
     title: { en: "Let's work together", de: "Lass uns zusammenarbeiten" },
-    profile_image_path: "profile_photo_2.jpeg",
+    profile_image_path: "profile_photo_3.jpeg",
     description: {
       en: "I'm currently open to new positions as a Full Stack or Software Developer. Whether you have a job opportunity, a project or just a question – feel free to reach out. I'll get back to you as soon as possible.",
       de: "Ich bin aktuell offen für neue Positionen als Full Stack oder Software Developer. Ob Jobangebot, Projekt oder einfach eine Frage – schreib mir gerne. Ich melde mich so schnell wie möglich.",
