@@ -81,8 +81,8 @@ const about = {
       de: "Ich bin Softwareentwickler aus Berlin mit einem Bachelor in Internationaler Medieninformatik von der HTW Berlin. Von Februar 2025 bis August 2026 habe ich bei adesso SE als Full-Stack-Entwickler Webanwendungen mit Java, Spring Boot, Kotlin und React entwickelt und gewartet.",
     },
     {
-      en: "My strength is the whole picture: from the user interface and the API down to the database, the server and the network. I set up development environments, track down bugs in system logs and document my work in a structured way – so I'm a good fit for development, DevOps and IT support roles alike. I enjoy working in agile teams and pick up new technologies quickly.",
-      de: "Meine Stärke ist der Blick aufs Ganze: von der Benutzeroberfläche über die API bis zu Datenbank, Server und Netzwerk. Ich richte Entwicklungsumgebungen ein, finde Fehler anhand von Systemlogs und dokumentiere strukturiert – deshalb passe ich in die Entwicklung genauso wie in DevOps- und IT-Support-Rollen. Ich arbeite gern in agilen Teams und arbeite mich schnell in neue Technologien ein.",
+      en: "My strength is the whole picture: from the user interface and the API down to the database, the server and the network. I work closely with customers to understand their requirements, set up development environments, track down bugs in system logs and document my work in a structured way – so I'm a good fit for development, DevOps and IT support roles alike. I enjoy working in agile teams and pick up new technologies quickly.",
+      de: "Meine Stärke ist der Blick aufs Ganze: von der Benutzeroberfläche über die API bis zu Datenbank, Server und Netzwerk. Ich arbeite eng mit Kunden zusammen, um ihre Anforderungen zu verstehen, richte Entwicklungsumgebungen ein, finde Fehler anhand von Systemlogs und dokumentiere strukturiert – deshalb passe ich in die Entwicklung genauso wie in DevOps- und IT-Support-Rollen. Ich arbeite gern in agilen Teams und arbeite mich schnell in neue Technologien ein.",
     },
     {
       en: "Technology with a social and ecological benefit motivates me most. Outside of work I volunteer for BaumEntscheid Berlin (climate protection and urban greenery), was active in sustainability and urban gardening projects with the AStA at HTW Berlin, support a person with learning difficulties through Berlin Buddies, and play football and referee at SV Askania Coepenick.",
@@ -305,8 +305,8 @@ const experience = {
           duration: { en: "Feb 2025 – Aug 2026", de: "Feb. 2025 – Aug. 2026" },
           location: "Berlin",
           description: {
-            en: "Developed and maintained web applications with Java, Spring Boot, Kotlin and React. Analysed errors using system logs in Linux and Docker environments, set up development environments and worked with MySQL and backend systems. Collaborated in an agile team with structured documentation of tasks.",
-            de: "Entwicklung und Wartung von Webanwendungen mit Java, Spring Boot, Kotlin und React. Fehleranalyse anhand von Systemlogs in Linux- und Docker-Umgebungen, Einrichtung von Entwicklungsumgebungen sowie Arbeit mit MySQL und Backend-Systemen. Agile Zusammenarbeit im Team mit strukturierter Dokumentation von Aufgaben.",
+            en: "Developed and maintained web applications with Java, Spring Boot, Kotlin and React. Worked closely with customers to understand their requirements and deliver tailored solutions. Analysed errors using system logs in Linux and Docker environments, set up development environments and worked with MySQL and backend systems. Collaborated in an agile team with structured documentation of tasks.",
+            de: "Entwicklung und Wartung von Webanwendungen mit Java, Spring Boot, Kotlin und React. Enge Zusammenarbeit mit Kunden, um Anforderungen zu verstehen und passgenaue Lösungen zu liefern. Fehleranalyse anhand von Systemlogs in Linux- und Docker-Umgebungen, Einrichtung von Entwicklungsumgebungen sowie Arbeit mit MySQL und Backend-Systemen. Agile Zusammenarbeit im Team mit strukturierter Dokumentation von Aufgaben.",
           },
           color: "#0077cf",
         },
