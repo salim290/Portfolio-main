@@ -57,10 +57,10 @@ const greeting = {
   logo_name: "Salim Alkhodor",
   nickname: "",
   full_name: "Salim Alkhodor",
-  role: "Full Stack Developer",
+  role: { en: "Software Developer · Full Stack", de: "Softwareentwickler · Full Stack" },
   subTitle: {
-    en: "I build web applications end to end – from responsive React frontends to robust Java/Spring Boot and Node.js backends. Based in Berlin, with professional experience at adesso.",
-    de: "Ich entwickle Webanwendungen von Anfang bis Ende – von responsiven React-Frontends bis zu robusten Backends mit Java/Spring Boot und Node.js. Ich lebe in Berlin und habe Berufserfahrung bei adesso gesammelt.",
+    en: "I build web applications end to end – from React frontends to Java/Spring Boot and Kotlin backends – and I'm just as comfortable analysing errors in Linux and Docker environments. Based in Berlin, with about 1.5 years of professional experience at adesso SE.",
+    de: "Ich entwickle Webanwendungen von Anfang bis Ende – von React-Frontends bis zu Backends mit Java/Spring Boot und Kotlin – und analysiere Fehler genauso gern in Linux- und Docker-Umgebungen. Ich lebe in Berlin und habe rund anderthalb Jahre Berufserfahrung bei adesso SE.",
   },
   availability: {
     en: "Open to new opportunities",
@@ -77,34 +77,45 @@ const greeting = {
 const about = {
   paragraphs: [
     {
-      en: "I'm a Full Stack Developer from Berlin and currently pursuing my Master's degree in International Media and Computing at HTW Berlin. From February 2025 to August 2026 I worked at adesso, where I delivered client projects and internal initiatives across the whole stack.",
-      de: "Ich bin Full Stack Developer aus Berlin und studiere aktuell im Master International Media and Computing an der HTW Berlin. Von Februar 2025 bis August 2026 war ich bei adesso tätig und habe dort Kundenprojekte sowie interne Initiativen über den gesamten Stack umgesetzt.",
+      en: "I'm a software developer from Berlin with a Bachelor's degree in International Media and Computing from HTW Berlin. From February 2025 to August 2026 I worked as a full stack developer at adesso SE, building and maintaining web applications with Java, Spring Boot, Kotlin and React.",
+      de: "Ich bin Softwareentwickler aus Berlin mit einem Bachelor in Internationaler Medieninformatik von der HTW Berlin. Von Februar 2025 bis August 2026 habe ich bei adesso SE als Full-Stack-Entwickler Webanwendungen mit Java, Spring Boot, Kotlin und React entwickelt und gewartet.",
     },
     {
-      en: "I enjoy turning ideas into complete, well-crafted products: clean user interfaces, solid APIs and reliable deployments. My background in media and computing helps me bridge technology and user experience. I'm now looking for my next role where I can take ownership and keep growing.",
-      de: "Mir macht es Spaß, Ideen in vollständige, durchdachte Produkte zu verwandeln: saubere Benutzeroberflächen, solide APIs und zuverlässige Deployments. Mein Hintergrund in Medien und Informatik hilft mir, Technik und Nutzererlebnis zusammenzubringen. Jetzt suche ich meine nächste Position, in der ich Verantwortung übernehmen und mich weiterentwickeln kann.",
+      en: "My strength is the whole picture: from the user interface and the API down to the database, the server and the network. I set up development environments, track down bugs in system logs and document my work in a structured way – so I'm a good fit for development, DevOps and IT support roles alike. I enjoy working in agile teams and pick up new technologies quickly.",
+      de: "Meine Stärke ist der Blick aufs Ganze: von der Benutzeroberfläche über die API bis zu Datenbank, Server und Netzwerk. Ich richte Entwicklungsumgebungen ein, finde Fehler anhand von Systemlogs und dokumentiere strukturiert – deshalb passe ich in die Entwicklung genauso wie in DevOps- und IT-Support-Rollen. Ich arbeite gern in agilen Teams und arbeite mich schnell in neue Technologien ein.",
+    },
+    {
+      en: "Technology with a social and ecological benefit motivates me most. Outside of work I volunteer for BaumEntscheid Berlin (climate protection and urban greenery), was active in sustainability and urban gardening projects with the AStA at HTW Berlin, support a person with learning difficulties through Berlin Buddies, and play football and referee at SV Askania Coepenick.",
+      de: "Besonders motiviert mich Technik mit gesellschaftlichem und ökologischem Nutzen. Neben der Arbeit engagiere ich mich beim BaumEntscheid Berlin (Klimaschutz und Stadtgrün), war im AStA der HTW Berlin in Nachhaltigkeits- und Urban-Gardening-Projekten aktiv, begleite über Berlin Buddies eine Person mit Lernschwierigkeiten und bin beim SV Askania Coepenick Spieler und Schiedsrichter.",
     },
   ],
   highlights: [
     {
-      value: "1.5+",
+      value: "1.5",
       label: {
-        en: "years as Full Stack Developer at adesso",
-        de: "Jahre als Full Stack Developer bei adesso",
+        en: "years of full stack development at adesso SE",
+        de: "Jahre Full-Stack-Entwicklung bei adesso SE",
       },
     },
     {
-      value: "Master",
+      value: "B.Sc.",
       label: {
-        en: "student in International Media and Computing, HTW Berlin",
-        de: "Studium International Media and Computing, HTW Berlin",
+        en: "International Media and Computing, HTW Berlin",
+        de: "Internationale Medieninformatik, HTW Berlin",
+      },
+    },
+    {
+      value: "3",
+      label: {
+        en: "languages: German C2 · Arabic C2 · English C1",
+        de: "Sprachen: Deutsch C2 · Arabisch C2 · Englisch C1",
       },
     },
     {
       value: "🇫🇮",
       label: {
-        en: "Exchange semester in Finland",
-        de: "Auslandssemester in Finnland",
+        en: "Exchange semester in Finland with international teams",
+        de: "Auslandssemester in Finnland in internationalen Teams",
       },
     },
   ],
@@ -147,6 +158,9 @@ const skills = {
         { name: "Kotlin", icon: "logos:kotlin-icon" },
         { name: "Node.js", icon: "logos:nodejs-icon" },
         { name: "Python", icon: "logos:python" },
+        { name: "Ruby", icon: "logos:ruby" },
+        { name: "REST", icon: "mdi:api", color: "#6366F1" },
+        { name: "GraphQL", icon: "logos:graphql" },
       ],
     },
     {
@@ -156,8 +170,9 @@ const skills = {
         de: "Relationale und dokumentbasierte Datenmodellierung.",
       },
       items: [
-        { name: "PostgreSQL", icon: "logos:postgresql" },
+        { name: "SQL", icon: "mdi:database", color: "#4479A1" },
         { name: "MySQL", icon: "simple-icons:mysql", color: "#4479A1" },
+        { name: "PostgreSQL", icon: "logos:postgresql" },
         { name: "MongoDB", icon: "logos:mongodb-icon" },
         { name: "Firebase", icon: "simple-icons:firebase", color: "#FFCA28" },
       ],
@@ -165,16 +180,32 @@ const skills = {
     {
       title: "Cloud & DevOps",
       description: {
-        en: "Hosting, containers and automated pipelines.",
-        de: "Hosting, Container und automatisierte Pipelines.",
+        en: "Containers, CI/CD pipelines, hosting and debugging via system logs.",
+        de: "Container, CI/CD-Pipelines, Hosting und Fehleranalyse über Systemlogs.",
       },
       items: [
-        { name: "AWS", icon: "simple-icons:amazonaws", color: "#FF9900" },
         { name: "Docker", icon: "logos:docker-icon" },
-        { name: "GitHub Actions", icon: "simple-icons:githubactions", color: "#2088FF" },
         { name: "Git", icon: "logos:git-icon" },
-        { name: "Linux", icon: "logos:linux-tux" },
+        { name: "GitLab CI/CD", icon: "logos:gitlab" },
+        { name: "GitHub Actions", icon: "simple-icons:githubactions", color: "#2088FF" },
+        { name: "AWS", icon: "simple-icons:amazonaws", color: "#FF9900" },
         { name: "Heroku", icon: "simple-icons:heroku", color: "#9E7CE0" },
+      ],
+    },
+    {
+      title: { en: "Systems & Network", de: "Systeme & Netzwerk" },
+      description: {
+        en: "Administration, user and permission management and troubleshooting across platforms.",
+        de: "Administration, Benutzer- und Rechteverwaltung und Troubleshooting auf allen gängigen Plattformen.",
+      },
+      items: [
+        { name: "Linux", icon: "logos:linux-tux" },
+        { name: "Bash", icon: "logos:bash-icon" },
+        { name: "macOS", icon: "simple-icons:apple", color: "#8E8E93" },
+        { name: "Windows", icon: "logos:microsoft-windows-icon" },
+        { name: "iOS / iPadOS", icon: "simple-icons:ios", color: "#8E8E93" },
+        { name: "TCP/IP · DNS · DHCP", icon: "mdi:lan", color: "#10B981" },
+        { name: "Troubleshooting", icon: "mdi:wrench", color: "#F59E0B" },
       ],
     },
     {
@@ -195,44 +226,31 @@ const skills = {
 const degrees = {
   title: { en: "Education", de: "Ausbildung" },
   subtitle: {
-    en: "Studies and certifications",
-    de: "Studium und Zertifikate",
+    en: "Studies",
+    de: "Studium",
   },
   description: {
-    en: "My academic background in media and computer science, including an international exchange semester in Finland.",
-    de: "Mein akademischer Werdegang in Medien und Informatik – inklusive eines Auslandssemesters in Finnland.",
+    en: "My Bachelor's degree in media and computer science, including an international exchange semester in Finland.",
+    de: "Mein Bachelorstudium in Medieninformatik – inklusive eines Auslandssemesters in Finnland.",
   },
   degrees: [
     {
       title: "HTW Berlin – University of Applied Sciences",
       subtitle: {
-        en: "Master's in International Media and Computing",
-        de: "Master International Media and Computing",
-      },
-      logo_path: "SRM_Logo.png",
-      alt_name: "HTW Berlin",
-      duration: { en: "Apr 2024 – Present", de: "Apr. 2024 – heute" },
-      descriptions: [
-        {
-          en: "Deepening my knowledge in software engineering and media computing while working on a broad range of projects.",
-          de: "Vertiefung in Software Engineering und Medieninformatik sowie Mitarbeit an vielfältigen Projekten.",
-        },
-      ],
-      website_link: "https://www.htw-berlin.de/",
-    },
-    {
-      title: "HTW Berlin – University of Applied Sciences",
-      subtitle: {
         en: "Bachelor's in International Media and Computing",
-        de: "Bachelor International Media and Computing",
+        de: "Bachelor Internationale Medieninformatik",
       },
       logo_path: "SRM_Logo.png",
       alt_name: "HTW Berlin",
       duration: { en: "Apr 2019 – Nov 2023", de: "Apr. 2019 – Nov. 2023" },
       descriptions: [
         {
-          en: "Focus on web and software development.",
-          de: "Schwerpunkt Web- und Softwareentwicklung.",
+          en: "Thesis: Using AI (image recognition) to improve recycling processes.",
+          de: "Abschlussarbeit: Einsatz von KI (Bilderkennung) zur Verbesserung von Recyclingprozessen.",
+        },
+        {
+          en: "Focus: web development with Python, JavaScript and React; frontend–backend integration.",
+          de: "Schwerpunkte: Webentwicklung mit Python, JavaScript und React; Frontend-Backend-Integration.",
         },
       ],
       website_link: "https://www.htw-berlin.de/",
@@ -240,16 +258,16 @@ const degrees = {
     {
       title: "South-Eastern Finland University of Applied Sciences (Xamk)",
       subtitle: {
-        en: "Exchange semester in Computer Science",
-        de: "Auslandssemester in Informatik",
+        en: "Exchange semester in Mikkeli, Finland",
+        de: "Austauschsemester in Mikkeli, Finnland",
       },
       logo_path: "img_4.png",
       alt_name: "Xamk Mikkeli",
-      duration: { en: "Jan 2023 – Jul 2023", de: "Jan. 2023 – Juli 2023" },
+      duration: { en: "Jan 2023 – May 2023", de: "Jan. 2023 – Mai 2023" },
       descriptions: [
         {
-          en: "Completed five computer science courses during my exchange in Mikkeli – a valuable international experience.",
-          de: "Fünf Informatik-Kurse während des Austauschs in Mikkeli abgeschlossen – eine wertvolle internationale Erfahrung.",
+          en: "Full stack programming, databases, IoT and software testing in international teams.",
+          de: "Full-Stack-Programmierung, Datenbanken, IoT und Softwaretests in internationalen Teams.",
         },
       ],
       website_link: "https://www.xamk.fi/en/frontpage/",
@@ -272,75 +290,57 @@ const experience = {
     de: "Beruf, Werkstudium und Praktikum",
   },
   description: {
-    en: "From my first internship to client projects at adesso: I enjoy building complete solutions from frontend to backend and sharing knowledge within the team.",
-    de: "Vom ersten Praktikum bis zu Kundenprojekten bei adesso: Ich baue gerne vollständige Lösungen vom Frontend bis zum Backend und teile mein Wissen im Team.",
+    en: "From my first student job to full stack development at adesso SE: I build complete solutions from frontend to backend, track down errors across system boundaries and document my work in a way the whole team can use.",
+    de: "Von der ersten studentischen Stelle bis zur Full-Stack-Entwicklung bei adesso SE: Ich baue vollständige Lösungen vom Frontend bis zum Backend, finde Fehler über Systemgrenzen hinweg und dokumentiere so, dass das ganze Team damit arbeiten kann.",
   },
   sections: [
     {
       title: { en: "Work Experience", de: "Berufserfahrung" },
       experiences: [
         {
-          title: "Full Stack Developer",
+          title: { en: "Full Stack Developer", de: "Full-Stack-Entwicklung" },
           company: "adesso SE",
           company_url: "https://www.adesso.de",
           logo_path: "img_5.png",
           duration: { en: "Feb 2025 – Aug 2026", de: "Feb. 2025 – Aug. 2026" },
-          location: { en: "On-site", de: "Vor Ort" },
+          location: "Berlin",
           description: {
-            en: "Developed features across frontend and backend for client-facing and internal projects. Worked closely with customers to understand requirements and deliver tailored solutions, and contributed to in-house initiatives driving innovation across the company.",
-            de: "Entwicklung von Features im Frontend und Backend für Kunden- und interne Projekte. Enge Zusammenarbeit mit Kunden, um Anforderungen zu verstehen und passgenaue Lösungen zu liefern, sowie Mitarbeit an internen Innovationsinitiativen.",
+            en: "Developed and maintained web applications with Java, Spring Boot, Kotlin and React. Analysed errors using system logs in Linux and Docker environments, set up development environments and worked with MySQL and backend systems. Collaborated in an agile team with structured documentation of tasks.",
+            de: "Entwicklung und Wartung von Webanwendungen mit Java, Spring Boot, Kotlin und React. Fehleranalyse anhand von Systemlogs in Linux- und Docker-Umgebungen, Einrichtung von Entwicklungsumgebungen sowie Arbeit mit MySQL und Backend-Systemen. Agile Zusammenarbeit im Team mit strukturierter Dokumentation von Aufgaben.",
           },
           color: "#0077cf",
         },
         {
           title: {
-            en: "Web Developer (Working Student)",
-            de: "Webentwickler (Werkstudent)",
+            en: "Web Developer (Internship, Working Student)",
+            de: "Webentwickler (Praktikum, Werkstudent)",
           },
           company: "Home Klick GmbH",
           company_url: "https://home-klick.de/",
           logo_path: "img.png",
-          duration: { en: "Aug 2022 – Dec 2022", de: "Aug. 2022 – Dez. 2022" },
-          location: { en: "On-site", de: "Vor Ort" },
+          duration: { en: "Apr 2022 – Dec 2022", de: "Apr. 2022 – Dez. 2022" },
+          location: "Berlin",
           description: {
-            en: "Developed predictive models and integrated them into a full-stack website built with WordPress and React.",
-            de: "Entwicklung von Vorhersagemodellen und deren Integration in eine Full-Stack-Webseite auf Basis von WordPress und React.",
+            en: "Connected web applications to an Unreal Engine environment – e.g. a configurator for exploring and customizing virtual apartments with live prices. Developed and adapted features and server-side processes, and analysed errors at the interfaces between system components.",
+            de: "Anbindung von Webanwendungen an eine Unreal-Engine-Umgebung – z. B. ein Konfigurator, mit dem virtuelle Wohnungen erkundet und mit Live-Preisen angepasst werden können. Entwicklung und Anpassung von Funktionen und serverseitigen Prozessen sowie Fehleranalyse an Schnittstellen zwischen Systemkomponenten.",
           },
           color: "#FF4D00",
         },
         {
           title: {
-            en: "Internationalization & Localization (Student Assistant)",
-            de: "Internationalisierung & Lokalisierung (studentische Hilfskraft)",
+            en: "Student Assistant",
+            de: "Studentische Hilfskraft",
           },
           company: "HTW Berlin",
           company_url: "https://www.htw-berlin.de/",
           logo_path: "SRM_Logo.png",
           duration: { en: "Nov 2021 – Feb 2022", de: "Nov. 2021 – Feb. 2022" },
-          location: "Remote",
-          description: {
-            en: "Internationalized and localized the entire 'German International University of Applied Sciences' project.",
-            de: "Internationalisierung und Lokalisierung des gesamten Projekts 'German International University of Applied Sciences'.",
-          },
-          color: "#6bc100",
-        },
-      ],
-    },
-    {
-      title: { en: "Internship", de: "Praktikum" },
-      experiences: [
-        {
-          title: { en: "Web Developer (Intern)", de: "Webentwickler (Praktikant)" },
-          company: "Home Klick GmbH",
-          company_url: "https://home-klick.de/",
-          logo_path: "img.png",
-          duration: { en: "Apr 2022 – Aug 2022", de: "Apr. 2022 – Aug. 2022" },
           location: "Berlin",
           description: {
-            en: "Built a configurator for exploring and customizing virtual apartments with live base prices and surcharges – connecting React, Unreal Engine and the server.",
-            de: "Entwicklung eines Konfigurators, mit dem virtuelle Wohnungen erkundet und angepasst werden können, inklusive Live-Anzeige von Grundpreis und Aufpreisen – Kommunikation zwischen React, Unreal Engine und Server.",
+            en: "Extended the module handbook web project (Prof. Dr. Kleinen) with internationalization and localization using Ruby.",
+            de: "Erweiterung des Modulhandbuch-Webprojekts (Prof. Dr. Kleinen) um Internationalisierung und Lokalisierung mit Ruby.",
           },
-          color: "#4285F4",
+          color: "#6bc100",
         },
       ],
     },
@@ -363,8 +363,8 @@ const contactPageData = {
     title: { en: "Let's work together", de: "Lass uns zusammenarbeiten" },
     profile_image_path: "profile_photo_3.jpeg",
     description: {
-      en: "I'm currently open to new positions as a Full Stack or Software Developer. Whether you have a job opportunity, a project or just a question – feel free to reach out. I'll get back to you as soon as possible.",
-      de: "Ich bin aktuell offen für neue Positionen als Full Stack oder Software Developer. Ob Jobangebot, Projekt oder einfach eine Frage – schreib mir gerne. Ich melde mich so schnell wie möglich.",
+      en: "I'm currently open to new positions in software development – full stack, backend (Java/Spring Boot, Kotlin) or frontend (React) – as well as DevOps and IT support roles. Whether you have a job opportunity, a project or just a question – feel free to reach out. I'll get back to you as soon as possible.",
+      de: "Ich bin aktuell offen für neue Positionen in der Softwareentwicklung – Full Stack, Backend (Java/Spring Boot, Kotlin) oder Frontend (React) – sowie für DevOps- und IT-Support-Rollen. Ob Jobangebot, Projekt oder einfach eine Frage – schreib mir gerne. Ich melde mich so schnell wie möglich.",
     },
   },
   blogSection: {

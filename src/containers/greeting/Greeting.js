@@ -28,7 +28,7 @@ export default function Greeting() {
                 👋
               </span>
             </h1>
-            <p className="hero-role">{greeting.role}</p>
+            <p className="hero-role">{t(greeting.role)}</p>
             <p className="hero-subtitle">{t(greeting.subTitle)}</p>
             <div className="hero-actions">
               <Link to="/contact" className="btn btn-primary">
